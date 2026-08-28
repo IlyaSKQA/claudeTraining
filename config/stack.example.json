@@ -1,0 +1,55 @@
+{
+  "_comment": "ЕДИНЫЙ ФАЙЛ НАСТРОЕК. Меняйте только значения в кавычках. После правки запустите: dart tool/bin/configure.dart",
+
+  "platform": "web",
+  "database": "fake",
+  "chatbot": "none",
+
+  "ui": {
+    "pageSize": 10
+  },
+
+  "api": {
+    "host": "0.0.0.0",
+    "port": 8080,
+    "publicBaseUrl": "http://localhost:8080"
+  },
+
+  "supabase": {
+    "url": "",
+    "anonKey": ""
+  },
+
+  "postgres": {
+    "host": "localhost",
+    "port": 5432,
+    "database": "zephyr",
+    "user": "zephyr",
+    "password": "zephyr",
+    "ssl": false
+  },
+
+  "telegram": {
+    "botToken": ""
+  },
+
+  "slack": {
+    "botToken": "",
+    "port": 8081
+  },
+
+  "teams": {
+    "appId": "",
+    "appPassword": "",
+    "port": 8082
+  },
+
+  "sync": {
+    "projectKey": "PROJ",
+    "zephyrBaseUrl": "https://api.zephyrscale.smartbear.com/v2",
+    "zephyrToken": "",
+    "jiraBaseUrl": "",
+    "jiraEmail": "",
+    "jiraToken": ""
+  }
+}

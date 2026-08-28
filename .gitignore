@@ -1,0 +1,29 @@
+# Dart / Flutter
+.dart_tool/
+.packages
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+pubspec.lock
+
+# Платформенные файлы, создаваемые командой prepare
+app/android/
+app/ios/
+app/linux/
+app/macos/
+app/windows/
+
+# Создаётся автоматически и содержит пароли
+generated/*
+!generated/README.txt
+*.env
+
+# ЛИЧНЫЕ НАСТРОЙКИ С ПАРОЛЯМИ И ТОКЕНАМИ — В GIT НЕ ПОПАДАЮТ.
+# В репозитории хранится только образец stack.example.json без секретов.
+config/stack.json
+
+# IDE / OS
+.idea/
+.vscode/
+*.iml
+.DS_Store

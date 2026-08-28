@@ -1,0 +1,41 @@
+name: Sync Zephyr + Jira into Postgres
+
+# Runs the Dart sync tool on a schedule and on demand.
+# All credentials come from repository Secrets (Settings -> Secrets -> Actions).
+on:
+  schedule:
+    - cron: '0 */6 * * *' # every 6 hours (UTC)
+  workflow_dispatch: {}
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: sync
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: stable
+
+      - name: Install dependencies
+        run: dart pub get
+
+      - name: Analyze
+        run: dart analyze
+
+      - name: Run sync
+        env:
+          ZEPHYR_BASE_URL: ${{ secrets.ZEPHYR_BASE_URL }}
+          ZEPHYR_TOKEN: ${{ secrets.ZEPHYR_TOKEN }}
+          JIRA_BASE_URL: ${{ secrets.JIRA_BASE_URL }}
+          JIRA_EMAIL: ${{ secrets.JIRA_EMAIL }}
+          JIRA_TOKEN: ${{ secrets.JIRA_TOKEN }}
+          PROJECT_KEY: ${{ secrets.PROJECT_KEY }}
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          # Если секрет DATABASE_SSL не задан, используется true:
+          # облачные базы (Supabase, Azure) принимают только шифрованное соединение.
+          DATABASE_SSL: ${{ secrets.DATABASE_SSL || 'true' }}
+        run: dart run bin/sync.dart

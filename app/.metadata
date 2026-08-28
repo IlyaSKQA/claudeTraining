@@ -1,0 +1,7 @@
+# Файл создаётся Flutter и используется для обновлений проекта.
+# Не редактируйте вручную.
+version:
+  revision: null
+  channel: stable
+
+project_type: app

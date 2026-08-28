@@ -1,0 +1,15 @@
+# Сервис данных (только чтение). Собирается в один исполняемый файл.
+FROM dart:stable AS build
+WORKDIR /app
+COPY api/pubspec.yaml ./api/pubspec.yaml
+RUN cd api && dart pub get
+COPY api ./api
+RUN cd api && dart pub get --offline && \
+    dart compile exe bin/server.dart -o /app/api/bin/server
+
+# Минимальный образ: только среда выполнения Dart и наш файл.
+FROM scratch
+COPY --from=build /runtime/ /
+COPY --from=build /app/api/bin/server /app/bin/server
+EXPOSE 8080
+ENTRYPOINT ["/app/bin/server"]

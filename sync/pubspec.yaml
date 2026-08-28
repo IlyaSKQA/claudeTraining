@@ -1,0 +1,15 @@
+name: zephyr_sync
+description: CLI that pulls Zephyr Scale + Jira Cloud data into Postgres.
+publish_to: none
+version: 0.1.0
+
+environment:
+  sdk: ^3.4.0
+
+dependencies:
+  http: ^1.2.0
+  postgres: ^3.2.0
+
+dev_dependencies:
+  test: ^1.25.0
+  lints: ^4.0.0

@@ -1,0 +1,30 @@
+# Обновление данных по расписанию для GitLab (корпоративный GitLab).
+#
+# ВАЖНО: файл .github/workflows/sync.yml работает ТОЛЬКО в GitHub.
+# Если ваш корпоративный Git — это GitLab, расписание настраивается здесь.
+#
+# Что сделать в интерфейсе GitLab (один раз):
+#   1) Settings -> CI/CD -> Variables — добавьте переменные (галочка "Masked"):
+#        ZEPHYR_TOKEN, JIRA_BASE_URL, JIRA_EMAIL, JIRA_TOKEN,
+#        PROJECT_KEY, DATABASE_URL
+#   2) Build -> Pipeline schedules -> New schedule — например, каждые 6 часов.
+
+stages:
+  - sync
+
+sync-zephyr-jira:
+  stage: sync
+  image: dart:stable
+  # Запускается только по расписанию или вручную — не при каждом коммите.
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "schedule"
+    - if: $CI_PIPELINE_SOURCE == "web"
+  variables:
+    ZEPHYR_BASE_URL: "https://api.zephyrscale.smartbear.com/v2"
+    # Облачные базы принимают только шифрованное соединение.
+    DATABASE_SSL: "true"
+  script:
+    - cd sync
+    - dart pub get
+    - dart analyze
+    - dart run bin/sync.dart

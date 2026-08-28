@@ -1,0 +1,7 @@
+name: zephyr_tool
+description: Reads config/stack.json and generates ready-to-run launch scripts.
+publish_to: none
+version: 0.1.0
+
+environment:
+  sdk: ^3.4.0
