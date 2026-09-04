@@ -3,9 +3,7 @@ name: Sync Zephyr + Jira into Postgres
 # Runs the Dart sync tool on a schedule and on demand.
 # All credentials come from repository Secrets (Settings -> Secrets -> Actions).
 on:
-  schedule:
-    - cron: '0 */6 * * *' # every 6 hours (UTC)
-  workflow_dispatch: {}
+workflow_dispatch: {}
 
 jobs:
   sync:
